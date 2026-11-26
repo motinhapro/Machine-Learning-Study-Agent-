@@ -1,0 +1,144 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 540" width="840" height="540" role="img" aria-label="Arquitetura do agente de estudos de Machine Learning">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M1.5 1.8 L8.5 5 L1.5 8.2" fill="none" stroke="#8B949E" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="arrowIndigo" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M1.5 1.8 L8.5 5 L1.5 8.2" fill="none" stroke="#818CF8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect width="840" height="540" fill="#0D1117"/>
+
+  <!-- Top Bridge: INGESTÃO -> DADOS -->
+  <path d="M127 62 V40 Q127 32 135 32 H699 Q707 32 707 40 V59" fill="none" stroke="#8B949E" stroke-width="1.35" marker-end="url(#arrow)"/>
+  <rect x="348" y="21" width="138" height="22" rx="11" fill="#0D1117"/>
+  <text x="417" y="36" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#7D8590" text-anchor="middle">conteúdo e questões</text>
+
+  <!-- ==================== 1. INGESTÃO · offline (Left) ==================== -->
+  <g id="ingestao">
+    <rect x="20" y="62" width="214" height="376" rx="10" fill="#101B2E" stroke="#1F3A60" stroke-width="1"/>
+    <circle cx="38" cy="82" r="3.5" fill="#60A5FA"/>
+    <text x="48" y="86" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11"><tspan font-weight="700" letter-spacing="0.06em" fill="#60A5FA">INGESTÃO</tspan><tspan font-weight="400" fill="#7D8590">  ·  offline</tspan></text>
+
+    <rect x="34" y="138" width="186" height="52" rx="8" fill="#0D1117" stroke="#30363D" stroke-width="1"/>
+    <text x="127" y="168.5" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#E6EDF3" text-anchor="middle">Coleta e limpeza</text>
+
+    <path d="M127 190 V227" fill="none" stroke="#8B949E" stroke-width="1.35" marker-end="url(#arrow)"/>
+
+    <rect x="34" y="230" width="186" height="52" rx="8" fill="#0D1117" stroke="#30363D" stroke-width="1"/>
+    <text x="127" y="260.5" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#E6EDF3" text-anchor="middle">Mapeamento → subtópico</text>
+
+    <path d="M127 282 V319" fill="none" stroke="#8B949E" stroke-width="1.35" marker-end="url(#arrow)"/>
+
+    <rect x="34" y="322" width="186" height="52" rx="8" fill="#0D1117" stroke="#30363D" stroke-width="1"/>
+    <text x="127" y="352.5" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#E6EDF3" text-anchor="middle">Chunks + embeddings</text>
+  </g>
+
+  <!-- ==================== 2. AGENTE · LangGraph (Center) ==================== -->
+  <g id="agente">
+    <rect x="260" y="62" width="300" height="376" rx="10" fill="#15162C" stroke="#313263" stroke-width="1"/>
+    <circle cx="278" cy="82" r="3.5" fill="#818CF8"/>
+    <text x="288" y="86" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11"><tspan font-weight="700" letter-spacing="0.06em" fill="#818CF8">AGENTE</tspan><tspan font-weight="400" fill="#7D8590">  ·  LangGraph</tspan></text>
+
+    <!-- Aluno -->
+    <rect x="352" y="106" width="134" height="38" rx="8" fill="#0D1117" stroke="#484F58" stroke-width="1.15"/>
+    <g transform="translate(384, 118) scale(0.5833)" fill="none" stroke="#8B949E" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+      <circle cx="12" cy="7" r="4"/>
+    </g>
+    <text x="405" y="129.5" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#E6EDF3">Aluno</text>
+
+    <path d="M419 144 V165" fill="none" stroke="#8B949E" stroke-width="1.35" marker-end="url(#arrow)"/>
+
+    <!-- Step 1: Classifica a intenção -->
+    <rect x="296" y="168" width="246" height="44" rx="8" fill="#0D1117" stroke="#30363D" stroke-width="1"/>
+    <circle cx="316" cy="190" r="9.5" fill="#1D1F42" stroke="#3B3D78" stroke-width="1"/>
+    <text x="316" y="193.6" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="700" fill="#A5B4FC" text-anchor="middle">1</text>
+    <text x="427" y="194.5" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#E6EDF3" text-anchor="middle">Classifica a intenção</text>
+
+    <path d="M419 212 V233" fill="none" stroke="#8B949E" stroke-width="1.35" marker-end="url(#arrow)"/>
+
+    <!-- Step 2: Executa uma ação -->
+    <rect x="296" y="236" width="246" height="104" rx="8" fill="#0D1117" stroke="#30363D" stroke-width="1"/>
+    <circle cx="316" cy="256" r="9.5" fill="#1D1F42" stroke="#3B3D78" stroke-width="1"/>
+    <text x="316" y="259.6" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="700" fill="#A5B4FC" text-anchor="middle">2</text>
+    <text x="427" y="260.5" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#E6EDF3" text-anchor="middle">Executa uma ação</text>
+
+    <!-- 2x2 action chips -->
+    <rect x="310" y="274" width="106" height="24" rx="6" fill="#161830" stroke="#313263" stroke-width="1"/>
+    <text x="363" y="290" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#C7D2FE" text-anchor="middle">explicar</text>
+
+    <rect x="422" y="274" width="106" height="24" rx="6" fill="#161830" stroke="#313263" stroke-width="1"/>
+    <text x="475" y="290" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#C7D2FE" text-anchor="middle">nova questão</text>
+
+    <rect x="310" y="304" width="106" height="24" rx="6" fill="#161830" stroke="#313263" stroke-width="1"/>
+    <text x="363" y="320" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#C7D2FE" text-anchor="middle">corrigir</text>
+
+    <rect x="422" y="304" width="106" height="24" rx="6" fill="#161830" stroke="#313263" stroke-width="1"/>
+    <text x="475" y="320" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#C7D2FE" text-anchor="middle">avançar</text>
+
+    <path d="M419 340 V363" fill="none" stroke="#8B949E" stroke-width="1.35" marker-end="url(#arrow)"/>
+
+    <!-- Step 3: Responde -->
+    <rect x="296" y="366" width="246" height="46" rx="8" fill="#1D1F42" stroke="#818CF8" stroke-width="1.4"/>
+    <circle cx="316" cy="389" r="9.5" fill="#818CF8"/>
+    <text x="316" y="392.6" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="700" fill="#0D1117" text-anchor="middle">3</text>
+    <text x="427" y="393.5" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#E6EDF3" text-anchor="middle">Responde</text>
+
+    <!-- Return loop: Responde -> Aluno -->
+    <path d="M296 389 H284 Q278 389 278 383 V131 Q278 125 284 125 H349" fill="none" stroke="#818CF8" stroke-width="1.35" marker-end="url(#arrowIndigo)"/>
+  </g>
+
+  <!-- ==================== 3. DADOS · Postgres + pgvector (Top Right) ==================== -->
+  <g id="dados">
+    <rect x="594" y="62" width="226" height="226" rx="10" fill="#0F2122" stroke="#1D4446" stroke-width="1"/>
+    <circle cx="612" cy="82" r="3.5" fill="#2DD4BF"/>
+    <text x="622" y="86" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11"><tspan font-weight="700" letter-spacing="0.06em" fill="#2DD4BF">DADOS</tspan><tspan font-weight="400" fill="#7D8590">  ·  Postgres + pgvector</tspan></text>
+
+    <rect x="608" y="108" width="198" height="72" rx="8" fill="#0D1117" stroke="#30363D" stroke-width="1"/>
+    <g transform="translate(622, 136) scale(0.6667)" fill="none" stroke="#2DD4BF" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+      <ellipse cx="12" cy="5" rx="9" ry="3"/>
+      <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/>
+      <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/>
+    </g>
+    <text x="648" y="140.5" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#E6EDF3">Conteúdo</text>
+    <text x="648" y="158" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#8B949E">chunks e questões</text>
+
+    <rect x="608" y="196" width="198" height="72" rx="8" fill="#0D1117" stroke="#30363D" stroke-width="1"/>
+    <g transform="translate(622, 224) scale(0.6667)" fill="none" stroke="#2DD4BF" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+      <ellipse cx="12" cy="5" rx="9" ry="3"/>
+      <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/>
+      <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/>
+    </g>
+    <text x="648" y="228.5" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#E6EDF3">Progresso do aluno</text>
+    <text x="648" y="246" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#8B949E">tentativas e BKT</text>
+  </g>
+
+  <!-- ==================== 4. LEARNER · sem LLM (Bottom Right) ==================== -->
+  <g id="learner">
+    <rect x="594" y="322" width="226" height="116" rx="10" fill="#201910" stroke="#4A381B" stroke-width="1"/>
+    <circle cx="612" cy="342" r="3.5" fill="#F59E0B"/>
+    <text x="622" y="346" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11"><tspan font-weight="700" letter-spacing="0.06em" fill="#F59E0B">LEARNER</tspan><tspan font-weight="400" fill="#7D8590">  ·  sem LLM</tspan></text>
+
+    <rect x="608" y="366" width="198" height="52" rx="8" fill="#0D1117" stroke="#30363D" stroke-width="1"/>
+    <text x="707" y="396.5" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#E6EDF3" text-anchor="middle">BKT + política</text>
+  </g>
+
+  <!-- Cross-column connectors -->
+  <path d="M542 254 H591" fill="none" stroke="#8B949E" stroke-width="1.35" marker-end="url(#arrow)"/>
+  <path d="M545 318 H571 Q577 318 577 324 V386 Q577 392 583 392 H591" fill="none" stroke="#8B949E" stroke-width="1.35" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+  <path d="M707 319 V291" fill="none" stroke="#8B949E" stroke-width="1.35" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+
+  <!-- ==================== 5. OBSERVABILIDADE · Langfuse (Bottom) ==================== -->
+  <g id="observabilidade">
+    <path d="M410 438 V467" fill="none" stroke="#8B949E" stroke-width="1.35" stroke-dasharray="4 4" marker-end="url(#arrow)"/>
+    <text x="420" y="457" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#7D8590">traces</text>
+
+    <rect x="20" y="470" width="800" height="52" rx="10" fill="#20131B" stroke="#4A2338" stroke-width="1" stroke-dasharray="5 4"/>
+    <circle cx="40" cy="496" r="3.5" fill="#F472B6"/>
+    <text x="50" y="500" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11"><tspan font-weight="700" letter-spacing="0.06em" fill="#F472B6">OBSERVABILIDADE</tspan><tspan font-weight="400" fill="#7D8590">  ·  Langfuse</tspan></text>
+    <text x="804" y="500" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#8B949E" text-anchor="end">tracing de todos os nós e avaliação por componente</text>
+  </g>
+</svg>
